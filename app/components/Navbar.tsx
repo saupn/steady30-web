@@ -73,7 +73,7 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <Link
             href="/test"
-            className="rounded-full bg-[var(--accent)] px-6 py-2.5 font-heading text-sm font-semibold text-white transition-all hover:bg-[var(--accent-dark)] hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(196,112,75,0.35)]"
+            className="hidden rounded-full bg-[var(--accent)] px-6 py-2.5 font-heading text-sm font-semibold text-white transition-all hover:bg-[var(--accent-dark)] hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(196,112,75,0.35)] md:inline-block"
           >
             Bắt đầu miễn phí
           </Link>
