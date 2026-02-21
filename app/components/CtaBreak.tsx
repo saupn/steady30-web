@@ -21,7 +21,7 @@ export function CtaBreak({ title, sub, ctaText, micro }: CtaBreakProps) {
           {sub}
         </p>
         <Link
-          href="#pricing"
+          href="/test"
           className="inline-block rounded-full bg-[var(--accent)] px-9 py-4 font-heading text-base font-semibold text-white transition-all hover:bg-[var(--accent-dark)] hover:-translate-y-0.5 hover:shadow-[0_12px_35px_rgba(196,112,75,0.4)]"
         >
           {ctaText}

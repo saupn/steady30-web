@@ -12,7 +12,7 @@ export function Footer() {
           30 phút mỗi ngày. Duy trì đủ lâu để thay đổi.
         </p>
         <p className="mt-2 font-body text-[0.75rem]">
-          © 2026 Steady30 — Thuộc hệ sinh thái Steadia
+          © 2026 Steady30 — Thuộc hệ sinh thái của Công ty TNHH Avio Group
         </p>
       </div>
     </footer>

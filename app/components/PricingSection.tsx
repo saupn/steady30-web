@@ -184,7 +184,7 @@ export function PricingSection() {
 
               {/* CTA Button */}
               <Link
-                href="#pricing"
+                href="/test"
                 className="mb-3.5 flex w-full items-center justify-center rounded-[60px] bg-[var(--accent)] px-6 py-4 font-heading text-[1.05rem] font-bold text-white transition-all hover:bg-[var(--accent-light)] hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(196,112,75,0.3)]"
               >
                 Đăng ký dùng thử 5 ngày miễn phí →

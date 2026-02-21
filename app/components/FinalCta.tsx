@@ -31,7 +31,7 @@ export function FinalCta() {
             cơ thể sẽ thay đổi. Tính cách sẽ thay đổi. Cuộc sống cũng vậy.
           </p>
           <Link
-            href="#pricing"
+            href="/test"
             className="inline-block rounded-[60px] bg-[var(--accent)] px-11 py-5 font-heading text-[1.1rem] font-bold text-white transition-all hover:bg-[var(--accent-dark)] hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(196,112,75,0.35)]"
           >
             Đăng ký dùng thử 5 ngày miễn phí →
