@@ -2,6 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/firebaseAdmin";
 import { FieldValue } from "firebase-admin/firestore";
 
+export const runtime = "nodejs";
+
+const FACEBOOK_GROUP_URL =
+  process.env.NEXT_PUBLIC_FACEBOOK_GROUP_URL || "https://www.facebook.com/groups/steady30";
+
 const GOAL_VALUES = [
   "Giảm mỡ",
   "Săn chắc cơ thể",
@@ -10,7 +15,7 @@ const GOAL_VALUES = [
   "Khác",
 ] as const;
 
-const WORKOUTS_VALUES = ["0", "1–2", "3–4", "5+"] as const;
+const WORKOUTS_VALUES = ["0", "1-2", "3-4", "5+"] as const;
 const TIMESLOT_VALUES = ["morning", "noon", "evening", "flex"] as const;
 const COMMIT_VALUES = ["yes", "not_sure"] as const;
 
@@ -37,6 +42,10 @@ type Payload = {
   companyWebsite?: string;
 };
 
+function normalizeWorkoutsPerWeek(val: string): string {
+  return val.replace(/–/g, "-").trim();
+}
+
 function validatePayload(body: Payload): string | null {
   if (body.companyWebsite && body.companyWebsite.trim() !== "") {
     return "Invalid submission";
@@ -62,7 +71,8 @@ function validatePayload(body: Payload): string | null {
     return "goalOther is required when goal is Khác";
   }
 
-  if (!body.workoutsPerWeek || !WORKOUTS_VALUES.includes(body.workoutsPerWeek as (typeof WORKOUTS_VALUES)[number])) {
+  const normalizedWorkouts = normalizeWorkoutsPerWeek(body.workoutsPerWeek || "");
+  if (!WORKOUTS_VALUES.includes(normalizedWorkouts as (typeof WORKOUTS_VALUES)[number])) {
     return "workoutsPerWeek is required and must be valid";
   }
 
@@ -108,6 +118,7 @@ export async function POST(request: NextRequest) {
 
     const now = new Date();
     const batchMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+    const workoutsPerWeek = normalizeWorkoutsPerWeek(body.workoutsPerWeek!);
 
     const docData = {
       fullName: body.fullName!.trim(),
@@ -116,26 +127,29 @@ export async function POST(request: NextRequest) {
       email: body.email?.trim() || null,
       goal: body.goal,
       goalOther: body.goal === "Khác" ? body.goalOther!.trim() : null,
-      workoutsPerWeek: body.workoutsPerWeek,
+      workoutsPerWeek,
       dropReason: body.dropReason!.trim(),
       timeSlot: body.timeSlot,
       readyChecklist: body.readyChecklist,
       whyJoin: body.whyJoin!.trim(),
       commit5days: body.commit5days,
       consent: true,
-      status: "pending",
-      source: "web",
-      createdAt: FieldValue.serverTimestamp(),
       batchMonth,
+      status: "pending_follow",
+      follow: { zaloFollowed: false, firstMessageAt: null },
+      group: { platform: "facebook", url: FACEBOOK_GROUP_URL },
+      source: { channel: "web", path: "/test" },
+      createdAt: FieldValue.serverTimestamp(),
     };
 
     const ref = await db.collection("test_applications").add(docData);
+    await ref.update({ id: ref.id });
 
     return NextResponse.json({ ok: true, id: ref.id });
   } catch (e) {
     console.error("test-signup error:", e);
     return NextResponse.json(
-      { ok: false, error: "Server error" },
+      { ok: false, error: "Lỗi máy chủ. Vui lòng thử lại sau." },
       { status: 500 }
     );
   }

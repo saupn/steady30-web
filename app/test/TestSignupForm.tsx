@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 const GOALS = [
   "Giảm mỡ",
@@ -12,8 +13,8 @@ const GOALS = [
 
 const WORKOUTS = [
   { value: "0", label: "0" },
-  { value: "1 đến 2", label: "1-2" },
-  { value: "3 đến 4", label: "3-4" },
+  { value: "1-2", label: "1-2" },
+  { value: "3-4", label: "3-4" },
   { value: "5+", label: "5+" },
 ] as const;
 
@@ -65,9 +66,10 @@ const initial: FormState = {
 };
 
 export function TestSignupForm() {
+  const router = useRouter();
   const [form, setForm] = useState<FormState>(initial);
   const [loading, setLoading] = useState(false);
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState<string>("");
 
   const currentYear = new Date().getFullYear();
@@ -102,6 +104,7 @@ export function TestSignupForm() {
     }
 
     setLoading(true);
+    setErrorMsg("");
     setStatus("idle");
 
     try {
@@ -121,22 +124,22 @@ export function TestSignupForm() {
           readyChecklist: form.readyChecklist,
           whyJoin: form.whyJoin.trim(),
           commit5days: form.commit5days,
-          consent: true,
+          consent: form.consent,
           companyWebsite: form.companyWebsite,
         }),
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
 
-      if (data.ok) {
-        setStatus("success");
-        setForm(initial);
-      } else {
-        setErrorMsg(data?.error || "API trả về lỗi không rõ nguyên nhân");
+      if (!res.ok || !data.ok) {
+        setErrorMsg(data?.error || "Có lỗi xảy ra. Vui lòng thử lại.");
         setStatus("error");
+        return;
       }
-    } catch (e: any) {
-      setErrorMsg(e?.message || "Không gọi được API. Vui lòng thử lại.");
+
+      router.push(`/test-success?ref=${encodeURIComponent(data.id)}`);
+    } catch (e: unknown) {
+      setErrorMsg(e instanceof Error ? e.message : "Không gọi được API. Vui lòng thử lại.");
       setStatus("error");
     } finally {
       setLoading(false);
@@ -150,17 +153,6 @@ export function TestSignupForm() {
         : [...prev.readyChecklist, item];
       return { ...prev, readyChecklist: next };
     });
-  }
-
-  if (status === "success") {
-    return (
-      <div className="rounded-[24px] border border-[rgba(44,36,32,0.06)] bg-white p-8 text-center shadow-[0_20px_60px_rgba(44,36,32,0.06)]">
-        <p className="font-body text-lg leading-[1.7] text-[var(--text-soft)]">
-          Đã nhận đăng ký. Chúng tôi sẽ thông báo qua Zalo nếu bạn được chọn
-          vào đợt Test gần nhất.
-        </p>
-      </div>
-    );
   }
 
   return (
