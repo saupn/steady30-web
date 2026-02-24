@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // users/{uid} - readable/writable only by that uid
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // referrals/{code} - create only by authenticated user for their own uid
+    // read: allow authenticated (for checking existence)
+    match /referrals/{code} {
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid;
+      allow read: if request.auth != null;
+      allow update, delete: if false;
+    }
+
+    // test_applications - server-only (firebase-admin)
+    match /test_applications/{docId} {
+      allow read, write: if false;
+    }
+
+    // user_events - optional, for auth event tracking
+    match /user_events/{eventId} {
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid;
+      allow read, update, delete: if false;
+    }
+  }
+}

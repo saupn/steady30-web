@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Suspense } from "react";
 import { Montserrat, Lora } from "next/font/google";
+import { AuthProvider } from "./components/AuthProvider";
 import GA4RouteTracker from "./_components/GA4RouteTracker";
 import "./globals.css";
 
@@ -79,11 +80,13 @@ export default function RootLayout({
             </Script>
           </>
         )}
-        <Suspense fallback={null}>
-          <GA4RouteTracker />
-        </Suspense>
-        <div className="grain-overlay" aria-hidden="true" />
-        {children}
+        <AuthProvider>
+          <Suspense fallback={null}>
+            <GA4RouteTracker />
+          </Suspense>
+          <div className="grain-overlay" aria-hidden="true" />
+          {children}
+        </AuthProvider>
       </body>
     </html>
   );

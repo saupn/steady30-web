@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { FadeUp } from "./FadeUp";
+import { withRef } from "@/lib/url";
 
 const features = [
   "Bài tập 30 phút mỗi ngày",
@@ -45,6 +47,19 @@ const priceMath = [
     ),
   },
 ];
+
+function PricingCtaLink() {
+  const searchParams = useSearchParams();
+  const href = withRef("/test", searchParams);
+  return (
+    <Link
+      href={href}
+      className="mb-3.5 flex w-full items-center justify-center rounded-[60px] bg-[var(--accent)] px-6 py-4 font-heading text-[1.05rem] font-bold text-white transition-all hover:bg-[var(--accent-light)] hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(196,112,75,0.3)]"
+    >
+      Đăng ký dùng thử 7 ngày miễn phí →
+    </Link>
+  );
+}
 
 export function PricingSection() {
   const [selectedOption, setSelectedOption] = useState<1 | 2>(1);
@@ -89,7 +104,7 @@ export function PricingSection() {
                 </span>
               </div>
               <h3 className="mb-2 font-heading text-[1.5rem] font-bold text-[var(--text)]">
-                Dùng thử miễn phí 5 ngày
+                Dùng thử miễn phí 7 ngày
               </h3>
               <p className="font-body text-[0.88rem] text-[var(--text-soft)]">
                 Trải nghiệm toàn bộ hệ thống Steady30 — bài tập, nhắc nhịp, cộng
@@ -183,16 +198,13 @@ export function PricingSection() {
               </div>
 
               {/* CTA Button */}
-              <Link
-                href="/test"
-                className="mb-3.5 flex w-full items-center justify-center rounded-[60px] bg-[var(--accent)] px-6 py-4 font-heading text-[1.05rem] font-bold text-white transition-all hover:bg-[var(--accent-light)] hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(196,112,75,0.3)]"
-              >
-                Đăng ký dùng thử 5 ngày miễn phí →
-              </Link>
+              <Suspense fallback={null}>
+                <PricingCtaLink />
+              </Suspense>
 
               {/* Guarantee */}
               <p className="text-center font-body text-[0.78rem] text-[rgba(255,255,255,0.3)]">
-                Không tự động trừ tiền. Bạn chủ động chọn tiếp tục sau 5 ngày.
+                Không tự động trừ tiền. Bạn chủ động chọn tiếp tục sau 7 ngày.
               </p>
             </div>
           </div>

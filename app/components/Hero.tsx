@@ -1,6 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import { withRef } from "@/lib/url";
 
 const calendarDays = [
   { day: 5, status: "done" },
@@ -32,6 +35,24 @@ const calendarDays = [
   { day: 31, status: "future" },
   { day: null, status: "empty" },
 ];
+
+function HeroCta() {
+  const searchParams = useSearchParams();
+  const href = withRef("/test", searchParams);
+  return (
+    <>
+      <Link
+        href={href}
+        className="rounded-full bg-[var(--accent)] px-9 py-4 font-heading text-base font-semibold text-white transition-all hover:bg-[var(--accent-dark)] hover:-translate-y-0.5 hover:shadow-[0_12px_35px_rgba(196,112,75,0.4)]"
+      >
+        Bắt đầu miễn phí (7 ngày)
+      </Link>
+      <p className="mt-3 font-body text-[0.9rem] text-[var(--text-soft)]">
+        Trải nghiệm cấu trúc Steady30 trong 7 ngày.
+      </p>
+    </>
+  );
+}
 
 function CalendarCell({ day, status }: { day: number | null; status: string }) {
   const base =
@@ -107,14 +128,11 @@ export function Hero() {
               tiên.
             </p>
 
-            <Link
-              href="/test"
-              className="rounded-full bg-[var(--accent)] px-9 py-4 font-heading text-base font-semibold text-white transition-all hover:bg-[var(--accent-dark)] hover:-translate-y-0.5 hover:shadow-[0_12px_35px_rgba(196,112,75,0.4)]"
-            >
-              Dùng thử 5 ngày miễn phí →
-            </Link>
+            <Suspense fallback={null}>
+              <HeroCta />
+            </Suspense>
 
-            <p className="mt-4 font-body text-[0.82rem] text-[var(--text-muted)]">
+            <p className="mt-6 font-body text-[0.82rem] text-[var(--text-muted)]">
               Không cần thẻ tín dụng. Không tự động trừ tiền.
             </p>
           </div>

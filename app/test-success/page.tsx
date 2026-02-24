@@ -5,7 +5,7 @@ import { TestSuccessContent } from "./TestSuccessContent";
 
 export const metadata: Metadata = {
   title: "Đăng ký thành công — Steady30",
-  description: "Hoàn tất đăng ký Test 5 ngày bằng cách theo dõi Zalo OA và tham gia nhóm Facebook.",
+  description: "Hoàn tất đăng ký Test 7 ngày bằng cách theo dõi Zalo OA và tham gia nhóm Facebook.",
 };
 
 export default function TestSuccessPage() {

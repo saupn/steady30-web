@@ -2,7 +2,71 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useAuth } from "./AuthProvider";
+import { AuthNav } from "./AuthNav";
+import { signOutUser } from "@/lib/authClient";
+import { withRef } from "@/lib/url";
+
+function getAuthHref(mode: string, ref: string | null): string {
+  const q = new URLSearchParams({ mode });
+  if (ref) q.set("ref", ref);
+  return `/auth?${q.toString()}`;
+}
+
+function NavbarCta() {
+  const searchParams = useSearchParams();
+  const href = withRef("/test", searchParams);
+  return (
+    <Link
+      href={href}
+      className="hidden rounded-full bg-[var(--accent)] px-6 py-2.5 font-heading text-sm font-semibold text-white transition-all hover:bg-[var(--accent-dark)] hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(196,112,75,0.35)] md:inline-flex"
+    >
+      Bắt đầu miễn phí
+    </Link>
+  );
+}
+
+function NavbarCtaMobile({ onClose }: { onClose: () => void }) {
+  const searchParams = useSearchParams();
+  const { user, loading } = useAuth();
+  return (
+    <div className="mt-4 flex flex-col gap-3">
+      <Link
+        href={withRef("/test", searchParams)}
+        onClick={onClose}
+        className="rounded-full bg-[var(--accent)] px-6 py-3 text-center font-heading font-semibold text-white"
+      >
+        Bắt đầu miễn phí
+      </Link>
+      {!loading && (
+        <>
+          {user ? (
+            <>
+              <Link href="/account" onClick={onClose} className="rounded-lg px-4 py-3 font-heading text-[var(--text)] hover:text-[var(--accent)]">
+                Tài khoản
+              </Link>
+              <button type="button" onClick={() => { signOutUser(); onClose(); }} className="rounded-lg px-4 py-3 text-left font-heading text-[var(--text-soft)] hover:text-[var(--accent)]">
+                Đăng xuất
+              </button>
+            </>
+          ) : (
+            <>
+              <Link href={getAuthHref("signup", searchParams?.get("ref") ?? null)} onClick={onClose} className="rounded-lg px-4 py-3 font-heading text-[var(--text)] hover:text-[var(--accent)]">
+                Tạo tài khoản
+              </Link>
+              <Link href={getAuthHref("login", searchParams?.get("ref") ?? null)} onClick={onClose} className="rounded-lg px-4 py-3 font-heading text-[var(--text)] hover:text-[var(--accent)]">
+                Đăng nhập
+              </Link>
+            </>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
 
 const navLinks = [
   { label: "Vấn đề", href: "#problem" },
@@ -70,13 +134,15 @@ export function Navbar() {
           ))}
         </div>
 
-        <div className="flex items-center gap-3">
-          <Link
-            href="/test"
-            className="hidden rounded-full bg-[var(--accent)] px-6 py-2.5 font-heading text-sm font-semibold text-white transition-all hover:bg-[var(--accent-dark)] hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(196,112,75,0.35)] md:inline-block"
-          >
-            Bắt đầu miễn phí
-          </Link>
+        <div className="flex items-center gap-4">
+          <Suspense fallback={null}>
+            <NavbarCta />
+          </Suspense>
+          <div className="hidden md:block">
+            <Suspense fallback={null}>
+              <AuthNav />
+            </Suspense>
+          </div>
 
           {/* Hamburger - mobile only */}
           <button
@@ -121,13 +187,9 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Link
-              href="/test"
-              onClick={closeMenu}
-              className="mt-4 rounded-full bg-[var(--accent)] px-6 py-3 text-center font-heading font-semibold text-white"
-            >
-              Bắt đầu miễn phí
-            </Link>
+            <Suspense fallback={null}>
+              <NavbarCtaMobile onClose={closeMenu} />
+            </Suspense>
           </nav>
         </div>
       )}

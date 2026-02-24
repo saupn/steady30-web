@@ -1,7 +1,23 @@
 "use client";
 
 import Link from "next/link";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { FadeUp } from "./FadeUp";
+import { withRef } from "@/lib/url";
+
+function FinalCtaLink() {
+  const searchParams = useSearchParams();
+  const href = withRef("/test", searchParams);
+  return (
+    <Link
+      href={href}
+      className="inline-block rounded-[60px] bg-[var(--accent)] px-11 py-5 font-heading text-[1.1rem] font-bold text-white transition-all hover:bg-[var(--accent-dark)] hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(196,112,75,0.35)]"
+    >
+      Đăng ký dùng thử 7 ngày miễn phí →
+    </Link>
+  );
+}
 
 export function FinalCta() {
   return (
@@ -30,12 +46,9 @@ export function FinalCta() {
             <br />
             cơ thể sẽ thay đổi. Tính cách sẽ thay đổi. Cuộc sống cũng vậy.
           </p>
-          <Link
-            href="/test"
-            className="inline-block rounded-[60px] bg-[var(--accent)] px-11 py-5 font-heading text-[1.1rem] font-bold text-white transition-all hover:bg-[var(--accent-dark)] hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(196,112,75,0.35)]"
-          >
-            Đăng ký dùng thử 5 ngày miễn phí →
-          </Link>
+          <Suspense fallback={null}>
+            <FinalCtaLink />
+          </Suspense>
           <p className="mt-4 font-body text-[0.78rem] text-[var(--text-muted)]">
             100 người / đợt · Không cần thẻ tín dụng · Hủy bất cứ lúc nào
           </p>

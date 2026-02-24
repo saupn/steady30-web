@@ -24,7 +24,7 @@ export function TestSuccessContent() {
       )}
 
       <p className="mb-6 font-body text-[1.05rem] leading-[1.7] text-[var(--text)]">
-        <strong>Để hoàn tất đăng ký Test 5 ngày, vui lòng làm theo các bước sau:</strong>
+        <strong>Để hoàn tất đăng ký Test 7 ngày, vui lòng làm theo các bước sau:</strong>
       </p>
 
       <ol className="mb-8 list-decimal space-y-3 pl-5 font-body text-[var(--text)]">

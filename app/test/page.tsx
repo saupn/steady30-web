@@ -3,9 +3,9 @@ import Link from "next/link";
 import { TestSignupForm } from "./TestSignupForm";
 
 export const metadata: Metadata = {
-  title: "Đăng ký test 5 ngày Steady30",
+  title: "Đăng ký test 7 ngày Steady30",
   description:
-    "Test 5 ngày là bước trải nghiệm trước khi tham gia Steady30 chính thức.",
+    "Test 7 ngày là bước trải nghiệm trước khi tham gia Steady30 chính thức.",
 };
 
 export default function TestPage() {
@@ -30,11 +30,11 @@ export default function TestPage() {
 
       <main className="mx-auto max-w-[720px] px-6 py-12 md:py-16">
         <h1 className="mb-4 font-heading text-[clamp(1.6rem,4vw,2.2rem)] font-bold text-[var(--text)]">
-          Đăng ký test 5 ngày Steady30
+          Đăng ký test 7 ngày Steady30
         </h1>
         <p className="mb-10 font-body text-[1.05rem] leading-[1.7] text-[var(--text-soft)]">
-          Test 5 ngày là bước trải nghiệm trước khi tham gia Steady30 chính
-          thức. Trong 5 ngày, bạn sẽ tập khoảng 30 phút mỗi ngày, xác nhận hoàn
+          Test 7 ngày là bước trải nghiệm trước khi tham gia Steady30 chính
+          thức. Trong 7 ngày, bạn sẽ tập khoảng 30 phút mỗi ngày, xác nhận hoàn
           thành mỗi ngày và điền feedback cuối đợt. Đây không phải đăng ký tự
           do. Chúng tôi sẽ chọn những người phù hợp và nghiêm túc cho mỗi đợt
           Test.

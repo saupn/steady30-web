@@ -89,7 +89,7 @@ export function TestSignupForm() {
     if (form.readyChecklist.length !== 3)
       return "Vui lòng xác nhận đủ 3 điều kiện";
     if (!form.whyJoin.trim()) return "Vui lòng cho biết lý do tham gia";
-    if (!form.commit5days) return "Vui lòng chọn cam kết 5 ngày";
+    if (!form.commit5days) return "Vui lòng chọn cam kết 7 ngày";
     if (!form.consent) return "Vui lòng đồng ý với điều khoản";
     return null;
   }
@@ -354,7 +354,7 @@ export function TestSignupForm() {
           </div>
           <div>
             <label className="mb-1 block font-heading text-sm font-medium text-[var(--text)]">
-              Tại sao bạn muốn tham gia Test 5 ngày? <span className="text-[var(--accent)]">*</span>
+              Tại sao bạn muốn tham gia Test 7 ngày? <span className="text-[var(--accent)]">*</span>
             </label>
             <textarea
               value={form.whyJoin}
@@ -366,7 +366,7 @@ export function TestSignupForm() {
           </div>
           <div>
             <label className="mb-2 block font-heading text-sm font-medium text-[var(--text)]">
-              Bạn có cam kết tập đủ 5 ngày không? <span className="text-[var(--accent)]">*</span>
+              Bạn có cam kết tập đủ 7 ngày không? <span className="text-[var(--accent)]">*</span>
             </label>
             <div className="flex gap-4">
               <label className="flex items-center gap-2">

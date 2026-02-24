@@ -25,7 +25,7 @@ export default function Home() {
         <CtaBreak
           title="Đã đến lúc ngừng tự trách mình."
           sub="Không phải bạn yếu kém. Bạn chỉ cần đúng hệ thống."
-          ctaText="Thử 5 ngày miễn phí →"
+          ctaText="Thử 7 ngày miễn phí →"
           micro="100 người / đợt · Không cam kết dài hạn"
         />
         <SolutionSection />
@@ -35,7 +35,7 @@ export default function Home() {
         <CtaBreak
           title="Bạn chỉ cần 30 phút hôm nay."
           sub="Không cần kế hoạch hoàn hảo. Không cần quyết tâm lớn lao. Chỉ cần bắt đầu."
-          ctaText="Bắt đầu 5 ngày miễn phí →"
+          ctaText="Bắt đầu 7 ngày miễn phí →"
         />
         <JourneySection />
         <TestimonialsSection />
@@ -43,7 +43,7 @@ export default function Home() {
         <DifferenceSection />
         <CtaBreak
           title="Sẵn sàng thử?"
-          sub="5 ngày. Miễn phí. Không ràng buộc. Xem mình có giữ được nhịp không."
+          sub="7 ngày. Miễn phí. Không ràng buộc. Xem mình có giữ được nhịp không."
           ctaText="Đăng ký ngay →"
         />
         <PricingSection />

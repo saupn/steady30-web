@@ -25,8 +25,8 @@ const faqItems = [
     a: "Cuộc sống không hoàn hảo — chúng tôi hiểu. Steady30 có Streak Freeze: 2 lần mỗi tháng, bạn có thể bảo toàn streak mà không cần tập. Và nếu streak bị đứt, hệ thống giúp bạn bắt đầu lại ngay — không trách móc, không áp lực.",
   },
   {
-    q: "5 ngày miễn phí hoạt động thế nào?",
-    a: "Bạn đăng ký và trải nghiệm TOÀN BỘ hệ thống Steady30 trong 5 ngày — bài tập, nhắc nhịp, cộng đồng, streak tracker. Không cần nhập thẻ tín dụng. Không tự động trừ tiền. Sau 5 ngày, bạn tự quyết định có muốn tiếp tục hay không.",
+    q: "7 ngày miễn phí hoạt động thế nào?",
+    a: "Bạn đăng ký và trải nghiệm TOÀN BỘ hệ thống Steady30 trong 7 ngày — bài tập, nhắc nhịp, cộng đồng, streak tracker. Không cần nhập thẻ tín dụng. Không tự động trừ tiền. Sau 7 ngày, bạn tự quyết định có muốn tiếp tục hay không.",
   },
   {
     q: "Có cam kết thời gian tối thiểu không?",
